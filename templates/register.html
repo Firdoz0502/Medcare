@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Register - MedCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <div class="form-box">
+
+        <h1>💊 MedCare</h1>
+
+        <h2>Create Account</h2>
+
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="alert">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Username"
+                required
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required
+            >
+
+            <input
+                type="password"
+                name="confirm_password"
+                placeholder="Confirm Password"
+                required
+            >
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <p>
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+
+    </div>
+
+</div>
+<div class="ai-button" onclick="toggleAI()">
+    🤖
+</div>
+
+<div class="ai-chat" id="aiChat">
+
+    <div class="ai-header">
+        🤖 MedCare AI
+    </div>
+
+    <div class="ai-body" id="aiBody">
+
+        <p>
+            <strong>🤖 MedCare AI:</strong>
+            Hi! Need help logging in?
+        </p>
+
+    </div>
+
+    <div class="ai-input">
+
+        <input
+            type="text"
+            id="aiInput"
+            placeholder="Ask MedCare AI..."
+            onkeypress="if(event.key==='Enter') sendAIMessage()"
+        >
+
+        <button onclick="sendAIMessage()">➤</button>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

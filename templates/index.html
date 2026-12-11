@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>MedCare - Smart Medicine Reminder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <h1>💊 MedCare</h1>
+
+        <h2>Your Smart Medicine Reminder</h2>
+
+        <p>
+            Manage your medicines, track your dosage schedule
+            and never miss an important medicine.
+        </p>
+
+        <div class="buttons">
+
+            <a href="{{ url_for('login') }}" class="btn">
+                🔐 Login
+            </a>
+
+            <a href="{{ url_for('register') }}" class="btn secondary">
+                📝 Create Account
+            </a>
+
+            <a href="{{ url_for('admin_login') }}" class="btn admin-btn">
+                🛡️ Admin Portal
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- AI ASSISTANT -->
+
+<div class="ai-chat" id="aiChat">
+
+    <div class="ai-header">
+        🤖 MedCare AI
+    </div>
+
+    <div class="ai-body" id="aiBody">
+
+        <p>
+            <strong>🤖 MedCare AI:</strong>
+            Hi! 👋 How can I help you?
+        </p>
+
+    </div>
+
+    <div class="ai-input">
+
+        <input
+            type="text"
+            id="aiInput"
+            placeholder="Ask MedCare AI..."
+            onkeypress="if(event.key==='Enter') sendAIMessage()"
+        >
+
+        <button onclick="sendAIMessage()">
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="ai-button" onclick="toggleAI()">
+    🤖
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

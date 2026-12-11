@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit User - MedCare</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="dashboard">
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🛡️ MedCare Admin
+        </div>
+
+        <div>
+
+            <span>
+                Administrator
+            </span>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="logout-btn">
+
+                ← Dashboard
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- CONTENT -->
+
+    <main class="dashboard-content">
+
+
+        <div class="edit-container">
+
+
+            <div class="edit-header">
+
+                <div class="edit-icon">
+                    👤
+                </div>
+
+                <div>
+
+                    <h1>
+                        Edit User
+                    </h1>
+
+                    <p>
+                        Update the user's account information
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EDIT FORM -->
+
+            <form method="POST"
+                  class="edit-form">
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        value="{{ user['username'] }}"
+                        required>
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ user['email'] }}"
+                        required>
+
+                </div>
+
+
+
+                <!-- ROLE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Role
+                    </label>
+
+                    <input
+                        type="text"
+                        value="{{ user['role'] }}"
+                        disabled>
+
+                    <small>
+                        User roles cannot be changed from this page.
+                    </small>
+
+                </div>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="edit-buttons">
+
+
+                    <a
+                        href="{{ url_for('admin_dashboard') }}"
+                        class="cancel-btn">
+
+                        Cancel
+
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="save-btn">
+
+                        💾 Save Changes
+
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MedCare AI Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        /* =========================================
+           MEDCARE AI ASSISTANT PAGE
+        ========================================= */
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #101a4c,
+                    #351b63,
+                    #15194a
+                );
+
+            color: white;
+        }
+
+
+        .ai-page {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .ai-navbar {
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 35px;
+
+            background: rgba(8, 12, 40, 0.75);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.12);
+
+            backdrop-filter: blur(10px);
+        }
+
+
+        .ai-logo {
+
+            font-size: 23px;
+
+            font-weight: bold;
+        }
+
+
+        .ai-back-btn {
+
+            text-decoration: none;
+
+            color: white;
+
+            padding: 10px 18px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(255, 255, 255, 0.10);
+
+            transition: 0.3s;
+        }
+
+
+        .ai-back-btn:hover {
+
+            background:
+                rgba(255, 255, 255, 0.20);
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================================
+           MAIN
+        ========================================= */
+
+        .ai-main {
+
+            width: 100%;
+
+            max-width: 950px;
+
+            margin: 0 auto;
+
+            padding: 35px 20px;
+
+            box-sizing: border-box;
+
+            flex: 1;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        .ai-title {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        .ai-title-icon {
+
+            font-size: 52px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .ai-title h1 {
+
+            margin: 5px 0;
+
+            font-size: 32px;
+        }
+
+
+        .ai-title p {
+
+            margin: 8px 0;
+
+            color: #cbd3f4;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================================
+           CHAT CONTAINER
+        ========================================= */
+
+        .ai-container {
+
+            flex: 1;
+
+            min-height: 500px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            background:
+                rgba(10, 15, 45, 0.72);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.13);
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 50px
+                rgba(0, 0, 0, 0.30);
+
+            backdrop-filter: blur(15px);
+        }
+
+
+        /* =========================================
+           CHAT HEADER
+        ========================================= */
+
+        .ai-chat-header {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 18px 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(72, 65, 180, 0.8),
+                    rgba(106, 55, 170, 0.8)
+                );
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.10);
+        }
+
+
+        .ai-avatar {
+
+            width: 45px;
+
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.15);
+
+            font-size: 25px;
+        }
+
+
+        .ai-header-text h2 {
+
+            margin: 0;
+
+            font-size: 18px;
+        }
+
+
+        .ai-header-text p {
+
+            margin: 4px 0 0;
+
+            font-size: 12px;
+
+            color: #e0e4ff;
+        }
+
+
+        .ai-status {
+
+            margin-left: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            font-size: 12px;
+
+            color: #d8ffe3;
+        }
+
+
+        .ai-status-dot {
+
+            width: 8px;
+
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #4ade80;
+        }
+
+
+        /* =========================================
+           CHAT BODY
+        ========================================= */
+
+        .ai-messages {
+
+            flex: 1;
+
+            overflow-y: auto;
+
+            padding: 22px;
+
+            scroll-behavior: smooth;
+        }
+
+
+        .ai-message {
+
+            display: flex;
+
+            margin-bottom: 18px;
+        }
+
+
+        .ai-message.user {
+
+            justify-content: flex-end;
+        }
+
+
+        .ai-message.ai {
+
+            justify-content: flex-start;
+        }
+
+
+        .message-bubble {
+
+            max-width: 78%;
+
+            padding: 13px 16px;
+
+            border-radius: 16px;
+
+            line-height: 1.55;
+
+            font-size: 14px;
+
+            word-wrap: break-word;
+        }
+
+
+        .ai-message.user
+        .message-bubble {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #5c5bd6,
+                    #7545b8
+                );
+
+            border-bottom-right-radius: 4px;
+        }
+
+
+        .ai-message.ai
+        .message-bubble {
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.10);
+
+            border-bottom-left-radius: 4px;
+        }
+
+
+        .message-name {
+
+            display: block;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            margin-bottom: 5px;
+
+            opacity: 0.8;
+        }
+
+
+        /* =========================================
+           TYPING
+        ========================================= */
+
+        .typing {
+
+            display: inline-flex;
+
+            gap: 4px;
+
+            align-items: center;
+        }
+
+
+        .typing span {
+
+            width: 6px;
+
+            height: 6px;
+
+            border-radius: 50%;
+
+            background: #cbd3f4;
+
+            animation:
+                typingAnimation 1.2s
+                infinite ease-in-out;
+        }
+
+
+        .typing span:nth-child(2) {
+
+            animation-delay: 0.15s;
+        }
+
+
+        .typing span:nth-child(3) {
+
+            animation-delay: 0.30s;
+        }
+
+
+        @keyframes typingAnimation {
+
+            0%,
+            60%,
+            100% {
+
+                transform: translateY(0);
+
+                opacity: 0.4;
+            }
+
+            30% {
+
+                transform: translateY(-5px);
+
+                opacity: 1;
+            }
+        }
+
+
+        /* =========================================
+           QUICK QUESTIONS
+        ========================================= */
+
+        .quick-questions {
+
+            padding: 0 22px 15px;
+
+            display: flex;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .quick-btn {
+
+            border: none;
+
+            color: #e8eaff;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.10);
+
+            padding: 8px 12px;
+
+            border-radius: 20px;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+            transition: 0.25s;
+        }
+
+
+        .quick-btn:hover {
+
+            background:
+                rgba(255, 255, 255, 0.16);
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================================
+           INPUT
+        ========================================= */
+
+        .ai-input-area {
+
+            display: flex;
+
+            gap: 10px;
+
+            padding: 16px;
+
+            background:
+                rgba(5, 9, 30, 0.45);
+
+            border-top:
+                1px solid
+                rgba(255, 255, 255, 0.10);
+        }
+
+
+        #aiInput {
+
+            flex: 1;
+
+            border: none;
+
+            outline: none;
+
+            color: white;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.12);
+
+            border-radius: 12px;
+
+            padding: 13px 15px;
+
+            font-size: 14px;
+        }
+
+
+        #aiInput::placeholder {
+
+            color: #aeb7dd;
+        }
+
+
+        #sendAIButton {
+
+            border: none;
+
+            cursor: pointer;
+
+            color: white;
+
+            font-weight: bold;
+
+            padding: 0 20px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #5c5bd6,
+                    #7545b8
+                );
+
+            transition: 0.25s;
+        }
+
+
+        #sendAIButton:hover {
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 7px 20px
+                rgba(92, 91, 214, 0.30);
+        }
+
+
+        #sendAIButton:disabled {
+
+            opacity: 0.6;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        /* =========================================
+           DISCLAIMER
+        ========================================= */
+
+        .ai-disclaimer {
+
+            text-align: center;
+
+            padding: 12px 20px;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+
+            color: #aeb7dd;
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 650px) {
+
+            .ai-navbar {
+
+                padding: 0 15px;
+            }
+
+
+            .ai-main {
+
+                padding: 20px 10px;
+            }
+
+
+            .ai-title h1 {
+
+                font-size: 26px;
+            }
+
+
+            .ai-container {
+
+                min-height: 600px;
+
+                border-radius: 15px;
+            }
+
+
+            .message-bubble {
+
+                max-width: 88%;
+            }
+
+
+            .ai-status {
+
+                display: none;
+            }
+
+
+            #sendAIButton {
+
+                padding: 0 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="ai-page">
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <nav class="ai-navbar">
+
+        <div class="ai-logo">
+
+            🤖 MedCare AI
+
+        </div>
+
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="ai-back-btn">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </nav>
+
+
+
+    <!-- =========================================
+         MAIN
+    ========================================== -->
+
+    <main class="ai-main">
+
+
+        <div class="ai-title">
+
+            <div class="ai-title-icon">
+                🩺
+            </div>
+
+            <h1>
+                MedCare AI Health Assistant
+            </h1>
+
+            <p>
+                Ask questions about health, wellness,
+                medicines, symptoms and mental well-being.
+            </p>
+
+        </div>
+
+
+
+        <!-- =========================================
+             CHAT
+        ========================================== -->
+
+        <div class="ai-container">
+
+
+            <!-- HEADER -->
+
+            <div class="ai-chat-header">
+
+                <div class="ai-avatar">
+                    🤖
+                </div>
+
+
+                <div class="ai-header-text">
+
+                    <h2>
+                        MedCare AI
+                    </h2>
+
+                    <p>
+                        Health & Wellness Assistant
+                    </p>
+
+                </div>
+
+
+                <div class="ai-status">
+
+                    <span class="ai-status-dot"></span>
+
+                    Online
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MESSAGES -->
+
+            <div
+                id="aiMessages"
+                class="ai-messages">
+
+
+                <div class="ai-message ai">
+
+                    <div class="message-bubble">
+
+                        <span class="message-name">
+                            🤖 MedCare AI
+                        </span>
+
+                        Hello! 👋 I'm your MedCare AI
+                        Health Assistant.
+
+                        <br><br>
+
+                        You can ask me about:
+
+                        <br>
+
+                        💧 Hydration and wellness
+                        <br>
+                        🤕 Common symptoms
+                        <br>
+                        💊 General medicine information
+                        <br>
+                        🧠 Stress and mental wellness
+                        <br>
+                        🥗 Nutrition and healthy habits
+                        <br>
+                        😴 Sleep and lifestyle
+
+                        <br><br>
+
+                        What would you like to know?
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- QUICK QUESTIONS -->
+
+            <div class="quick-questions">
+
+                <button
+                    class="quick-btn"
+                    onclick="askQuickQuestion('Give me some hydration tips')">
+
+                    💧 Hydration tips
+
+                </button>
+
+
+                <button
+                    class="quick-btn"
+                    onclick="askQuickQuestion('I have a headache. What precautions should I take?')">
+
+                    🤕 Headache
+
+                </button>
+
+
+                <button
+                    class="quick-btn"
+                    onclick="askQuickQuestion('How can I manage stress?')">
+
+                    🧠 Stress
+
+                </button>
+
+
+                <button
+                    class="quick-btn"
+                    onclick="askQuickQuestion('How can I improve my sleep?')">
+
+                    😴 Sleep
+
+                </button>
+
+
+                <button
+                    class="quick-btn"
+                    onclick="askQuickQuestion('Give me some healthy lifestyle tips')">
+
+                    🥗 Healthy habits
+
+                </button>
+
+            </div>
+
+
+
+            <!-- INPUT -->
+
+            <div class="ai-input-area">
+
+                <input
+                    type="text"
+                    id="aiInput"
+                    placeholder="Ask MedCare AI a health question..."
+                    autocomplete="off"
+                >
+
+
+                <button
+                    id="sendAIButton"
+                    type="button"
+                    onclick="sendAIMessage()">
+
+                    Send ➤
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- DISCLAIMER -->
+
+        <div class="ai-disclaimer">
+
+            ⚠️ MedCare AI provides general health information
+            and wellness guidance. It does not diagnose
+            medical conditions or replace professional
+            medical advice. For serious or emergency
+            symptoms, seek appropriate medical care.
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================
+     AI JAVASCRIPT
+========================================== -->
+
+<script src="{{ url_for('static', filename='ai_assistant.js') }}"></script>
+
+
+</body>
+
+</html>
